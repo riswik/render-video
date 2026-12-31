@@ -1,0 +1,854 @@
+[
+ {
+  "word": "Kereta",
+  "start": 0.12,
+  "end": 0.361,
+  "score": 0.901
+ },
+ {
+  "word": "terakhir",
+  "start": 0.401,
+  "end": 0.762,
+  "score": 0.691
+ },
+ {
+  "word": "berhenti",
+  "start": 0.802,
+  "end": 1.283,
+  "score": 0.749
+ },
+ {
+  "word": "pukul",
+  "start": 1.363,
+  "end": 1.744,
+  "score": 0.85
+ },
+ {
+  "word": "dua",
+  "start": 1.844,
+  "end": 1.985,
+  "score": 0.981
+ },
+ {
+  "word": "puluh",
+  "start": 2.045,
+  "end": 2.165,
+  "score": 0.955
+ },
+ {
+  "word": "tiga",
+  "start": 2.225,
+  "end": 2.486,
+  "score": 0.847
+ },
+ {
+  "word": "lima",
+  "start": 2.526,
+  "end": 2.706,
+  "score": 0.95
+ },
+ {
+  "word": "puluh",
+  "start": 2.767,
+  "end": 2.887,
+  "score": 0.998
+ },
+ {
+  "word": "delapan.",
+  "start": 2.927,
+  "end": 3.649,
+  "score": 0.903
+ },
+ {
+  "word": "Gerbongnya",
+  "start": 4.05,
+  "end": 4.335,
+  "score": 0.275
+ },
+ {
+  "word": "kosong.",
+  "start": 4.661,
+  "end": 4.886,
+  "score": 0.464
+ },
+ {
+  "word": "Kecuali",
+  "start": 5.171,
+  "end": 5.412,
+  "score": 0.262
+ },
+ {
+  "word": "satu",
+  "start": 5.452,
+  "end": 5.572,
+  "score": 0.421
+ },
+ {
+  "word": "kakek",
+  "start": 5.632,
+  "end": 5.873,
+  "score": 0.93
+ },
+ {
+  "word": "di",
+  "start": 5.913,
+  "end": 5.973,
+  "score": 0.998
+ },
+ {
+  "word": "pojok,",
+  "start": 6.013,
+  "end": 6.374,
+  "score": 0.777
+ },
+ {
+  "word": "yang",
+  "start": 6.775,
+  "end": 6.875,
+  "score": 0.875
+ },
+ {
+  "word": "menatapku",
+  "start": 6.895,
+  "end": 7.357,
+  "score": 0.898
+ },
+ {
+  "word": "dan",
+  "start": 7.397,
+  "end": 7.497,
+  "score": 0.833
+ },
+ {
+  "word": "berkata,",
+  "start": 7.517,
+  "end": 7.938,
+  "score": 0.981
+ },
+ {
+  "word": "kamu",
+  "start": 8.459,
+  "end": 8.64,
+  "score": 0.9
+ },
+ {
+  "word": "terlambat",
+  "start": 8.68,
+  "end": 9.021,
+  "score": 0.889
+ },
+ {
+  "word": "lagi,",
+  "start": 9.061,
+  "end": 9.322,
+  "score": 0.868
+ },
+ {
+  "word": "Dimas.",
+  "start": 9.362,
+  "end": 10.404,
+  "score": 0.921
+ },
+ {
+  "word": "Aku",
+  "start": 10.424,
+  "end": 10.586,
+  "score": 0.998
+ },
+ {
+  "word": "membeku.",
+  "start": 10.627,
+  "end": 11.152,
+  "score": 0.86
+ },
+ {
+  "word": "Aku",
+  "start": 11.657,
+  "end": 11.778,
+  "score": 0.917
+ },
+ {
+  "word": "tidak",
+  "start": 11.798,
+  "end": 11.98,
+  "score": 0.701
+ },
+ {
+  "word": "pernah",
+  "start": 12.021,
+  "end": 12.263,
+  "score": 0.8
+ },
+ {
+  "word": "memberitahu",
+  "start": 12.304,
+  "end": 12.768,
+  "score": 0.809
+ },
+ {
+  "word": "namaku.",
+  "start": 12.789,
+  "end": 13.395,
+  "score": 0.891
+ },
+ {
+  "word": "Dia",
+  "start": 13.861,
+  "end": 13.983,
+  "score": 0.919
+ },
+ {
+  "word": "tersenyum.",
+  "start": 14.024,
+  "end": 14.267,
+  "score": 0.494
+ },
+ {
+  "word": "Lembur",
+  "start": 14.267,
+  "end": 14.408,
+  "score": 0.207
+ },
+ {
+  "word": "lagi?",
+  "start": 14.429,
+  "end": 15.015,
+  "score": 0.723
+ },
+ {
+  "word": "Makan",
+  "start": 15.015,
+  "end": 15.155,
+  "score": 0.133
+ },
+ {
+  "word": "malam",
+  "start": 15.175,
+  "end": 15.336,
+  "score": 0.286
+ },
+ {
+  "word": "lagi-lagi",
+  "start": 15.356,
+  "end": 16.16,
+  "score": 0.679
+ },
+ {
+  "word": "onigiri?",
+  "start": 16.18,
+  "end": 16.462,
+  "score": 0.475
+ },
+ {
+  "word": "Tangannya",
+  "start": 18.231,
+  "end": 18.512,
+  "score": 0.935
+ },
+ {
+  "word": "gemetar",
+  "start": 18.573,
+  "end": 18.995,
+  "score": 0.851
+ },
+ {
+  "word": "memegang",
+  "start": 19.035,
+  "end": 19.377,
+  "score": 0.814
+ },
+ {
+  "word": "tiket",
+  "start": 19.437,
+  "end": 19.658,
+  "score": 0.814
+ },
+ {
+  "word": "kertas",
+  "start": 19.699,
+  "end": 20.041,
+  "score": 0.802
+ },
+ {
+  "word": "yang",
+  "start": 20.081,
+  "end": 20.181,
+  "score": 0.879
+ },
+ {
+  "word": "sudah",
+  "start": 20.242,
+  "end": 20.402,
+  "score": 0.87
+ },
+ {
+  "word": "menguning.",
+  "start": 20.443,
+  "end": 20.684,
+  "score": 0.5
+ },
+ {
+  "word": "Di",
+  "start": 21.407,
+  "end": 21.447,
+  "score": 1.0
+ },
+ {
+  "word": "tiket",
+  "start": 21.487,
+  "end": 21.688,
+  "score": 0.899
+ },
+ {
+  "word": "itu",
+  "start": 21.728,
+  "end": 21.869,
+  "score": 1.0
+ },
+ {
+  "word": "tertulis",
+  "start": 21.929,
+  "end": 22.331,
+  "score": 0.912
+ },
+ {
+  "word": "tanggal",
+  "start": 22.391,
+  "end": 22.712,
+  "score": 0.856
+ },
+ {
+  "word": "hari",
+  "start": 22.752,
+  "end": 22.933,
+  "score": 0.663
+ },
+ {
+  "word": "ini.",
+  "start": 22.993,
+  "end": 23.114,
+  "score": 0.5
+ },
+ {
+  "word": "Tapi",
+  "start": 23.496,
+  "end": 23.757,
+  "score": 0.922
+ },
+ {
+  "word": "tahunnya",
+  "start": 23.998,
+  "end": 24.44,
+  "score": 0.806
+ },
+ {
+  "word": "dua",
+  "start": 24.541,
+  "end": 24.721,
+  "score": 0.712
+ },
+ {
+  "word": "ribu",
+  "start": 24.762,
+  "end": 25.003,
+  "score": 0.948
+ },
+ {
+  "word": "enam",
+  "start": 25.023,
+  "end": 25.184,
+  "score": 0.746
+ },
+ {
+  "word": "puluh",
+  "start": 25.224,
+  "end": 25.365,
+  "score": 0.915
+ },
+ {
+  "word": "tujuh.",
+  "start": 25.405,
+  "end": 25.606,
+  "score": 0.632
+ },
+ {
+  "word": "Aku",
+  "start": 26.449,
+  "end": 26.609,
+  "score": 0.697
+ },
+ {
+  "word": "naik",
+  "start": 26.629,
+  "end": 26.77,
+  "score": 0.857
+ },
+ {
+  "word": "kereta",
+  "start": 26.81,
+  "end": 27.051,
+  "score": 0.86
+ },
+ {
+  "word": "ini",
+  "start": 27.111,
+  "end": 27.251,
+  "score": 0.893
+ },
+ {
+  "word": "setiap",
+  "start": 27.352,
+  "end": 27.753,
+  "score": 0.879
+ },
+ {
+  "word": "malam",
+  "start": 27.813,
+  "end": 28.114,
+  "score": 0.768
+ },
+ {
+  "word": "selama",
+  "start": 28.195,
+  "end": 28.455,
+  "score": 0.794
+ },
+ {
+  "word": "empat",
+  "start": 28.516,
+  "end": 28.797,
+  "score": 0.821
+ },
+ {
+  "word": "puluh",
+  "start": 28.877,
+  "end": 29.057,
+  "score": 0.9
+ },
+ {
+  "word": "tahun,",
+  "start": 29.098,
+  "end": 29.419,
+  "score": 0.787
+ },
+ {
+  "word": "katanya.",
+  "start": 29.459,
+  "end": 29.78,
+  "score": 0.874
+ },
+ {
+  "word": "Menunggu",
+  "start": 30.283,
+  "end": 30.606,
+  "score": 0.887
+ },
+ {
+  "word": "seseorang",
+  "start": 30.666,
+  "end": 31.069,
+  "score": 0.877
+ },
+ {
+  "word": "berani",
+  "start": 31.109,
+  "end": 31.472,
+  "score": 0.651
+ },
+ {
+  "word": "turun.",
+  "start": 31.512,
+  "end": 31.774,
+  "score": 0.709
+ },
+ {
+  "word": "Kereta",
+  "start": 32.495,
+  "end": 32.756,
+  "score": 0.803
+ },
+ {
+  "word": "mulai",
+  "start": 32.816,
+  "end": 32.977,
+  "score": 0.802
+ },
+ {
+  "word": "melambat",
+  "start": 32.997,
+  "end": 33.418,
+  "score": 0.846
+ },
+ {
+  "word": "di",
+  "start": 33.498,
+  "end": 33.638,
+  "score": 0.916
+ },
+ {
+  "word": "stasiun",
+  "start": 33.698,
+  "end": 34.039,
+  "score": 0.718
+ },
+ {
+  "word": "yang",
+  "start": 34.059,
+  "end": 34.16,
+  "score": 1.0
+ },
+ {
+  "word": "tidak",
+  "start": 34.24,
+  "end": 34.48,
+  "score": 0.89
+ },
+ {
+  "word": "ada",
+  "start": 34.521,
+  "end": 34.661,
+  "score": 0.917
+ },
+ {
+  "word": "di",
+  "start": 34.681,
+  "end": 34.741,
+  "score": 0.998
+ },
+ {
+  "word": "peta.",
+  "start": 34.801,
+  "end": 35.002,
+  "score": 0.999
+ },
+ {
+  "word": "Papan",
+  "start": 35.504,
+  "end": 35.684,
+  "score": 0.817
+ },
+ {
+  "word": "namanya",
+  "start": 35.725,
+  "end": 36.046,
+  "score": 0.873
+ },
+ {
+  "word": "hanya",
+  "start": 36.167,
+  "end": 36.368,
+  "score": 0.849
+ },
+ {
+  "word": "satu",
+  "start": 36.468,
+  "end": 36.669,
+  "score": 0.944
+ },
+ {
+  "word": "kata.",
+  "start": 36.73,
+  "end": 37.131,
+  "score": 0.978
+ },
+ {
+  "word": "Pulang.",
+  "start": 37.131,
+  "end": 37.568,
+  "score": 0.482
+ },
+ {
+  "word": "Kakek",
+  "start": 38.53,
+  "end": 38.71,
+  "score": 0.795
+ },
+ {
+  "word": "itu",
+  "start": 38.73,
+  "end": 38.87,
+  "score": 0.703
+ },
+ {
+  "word": "berdiri",
+  "start": 38.911,
+  "end": 39.291,
+  "score": 0.877
+ },
+ {
+  "word": "dan",
+  "start": 39.372,
+  "end": 39.492,
+  "score": 0.914
+ },
+ {
+  "word": "menepuk",
+  "start": 39.512,
+  "end": 39.692,
+  "score": 0.238
+ },
+ {
+  "word": "bahuku.",
+  "start": 39.712,
+  "end": 39.873,
+  "score": 0.357
+ },
+ {
+  "word": "Jangan",
+  "start": 39.873,
+  "end": 39.995,
+  "score": 0.167
+ },
+ {
+  "word": "jadi",
+  "start": 40.015,
+  "end": 40.117,
+  "score": 0.125
+ },
+ {
+  "word": "aku.",
+  "start": 40.178,
+  "end": 40.259,
+  "score": 0.746
+ },
+ {
+  "word": "Ambil",
+  "start": 40.89,
+  "end": 41.072,
+  "score": 0.186
+ },
+ {
+  "word": "cutimu.",
+  "start": 41.113,
+  "end": 41.335,
+  "score": 0.452
+ },
+ {
+  "word": "Telepon",
+  "start": 42.38,
+  "end": 43.442,
+  "score": 0.888
+ },
+ {
+  "word": "orang-orang",
+  "start": 43.482,
+  "end": 43.842,
+  "score": 0.863
+ },
+ {
+  "word": "yang",
+  "start": 43.862,
+  "end": 43.962,
+  "score": 0.883
+ },
+ {
+  "word": "kamu",
+  "start": 44.002,
+  "end": 44.163,
+  "score": 0.994
+ },
+ {
+  "word": "sayang,",
+  "start": 44.243,
+  "end": 44.583,
+  "score": 0.758
+ },
+ {
+  "word": "selagi",
+  "start": 44.904,
+  "end": 45.304,
+  "score": 0.897
+ },
+ {
+  "word": "mereka",
+  "start": 45.364,
+  "end": 45.604,
+  "score": 0.861
+ },
+ {
+  "word": "masih",
+  "start": 45.644,
+  "end": 45.845,
+  "score": 0.946
+ },
+ {
+  "word": "bisa",
+  "start": 45.885,
+  "end": 45.965,
+  "score": 0.5
+ },
+ {
+  "word": "menjawab.",
+  "start": 45.985,
+  "end": 46.165,
+  "score": 0.111
+ },
+ {
+  "word": "Pintu",
+  "start": 46.165,
+  "end": 46.267,
+  "score": 0.0
+ },
+ {
+  "word": "terbuka.",
+  "start": 46.388,
+  "end": 47.037,
+  "score": 0.571
+ },
+ {
+  "word": "Aku",
+  "start": 47.037,
+  "end": 47.118,
+  "score": 0.167
+ },
+ {
+  "word": "melangkah",
+  "start": 47.178,
+  "end": 47.379,
+  "score": 0.167
+ },
+ {
+  "word": "turun.",
+  "start": 47.399,
+  "end": 47.721,
+  "score": 0.643
+ },
+ {
+  "word": "Lalu",
+  "start": 48.283,
+  "end": 48.404,
+  "score": 0.178
+ },
+ {
+  "word": "terbangun",
+  "start": 48.445,
+  "end": 48.646,
+  "score": 0.5
+ },
+ {
+  "word": "di",
+  "start": 48.686,
+  "end": 48.727,
+  "score": 0.0
+ },
+ {
+  "word": "bangku",
+  "start": 48.767,
+  "end": 49.069,
+  "score": 0.245
+ },
+ {
+  "word": "stasiun.",
+  "start": 49.634,
+  "end": 49.856,
+  "score": 0.458
+ },
+ {
+  "word": "Kereta",
+  "start": 50.339,
+  "end": 50.5,
+  "score": 0.269
+ },
+ {
+  "word": "terakhir",
+  "start": 50.52,
+  "end": 50.681,
+  "score": 0.125
+ },
+ {
+  "word": "baru",
+  "start": 50.701,
+  "end": 50.782,
+  "score": 0.0
+ },
+ {
+  "word": "saja",
+  "start": 50.802,
+  "end": 50.963,
+  "score": 0.2
+ },
+ {
+  "word": "tiba.",
+  "start": 50.983,
+  "end": 51.184,
+  "score": 0.531
+ },
+ {
+  "word": "Dan",
+  "start": 52.271,
+  "end": 52.331,
+  "score": 0.0
+ },
+ {
+  "word": "di",
+  "start": 52.351,
+  "end": 52.391,
+  "score": 0.0
+ },
+ {
+  "word": "tanganku,",
+  "start": 52.511,
+  "end": 52.812,
+  "score": 0.426
+ },
+ {
+  "word": "ada",
+  "start": 52.892,
+  "end": 53.052,
+  "score": 0.6
+ },
+ {
+  "word": "tiket",
+  "start": 53.112,
+  "end": 53.212,
+  "score": 0.4
+ },
+ {
+  "word": "kertas",
+  "start": 53.232,
+  "end": 53.393,
+  "score": 0.143
+ },
+ {
+  "word": "menguning,",
+  "start": 53.413,
+  "end": 54.054,
+  "score": 0.308
+ },
+ {
+  "word": "bertanggal",
+  "start": 54.074,
+  "end": 54.394,
+  "score": 0.506
+ },
+ {
+  "word": "dua",
+  "start": 54.474,
+  "end": 54.615,
+  "score": 0.6
+ },
+ {
+  "word": "ribu",
+  "start": 54.635,
+  "end": 54.955,
+  "score": 0.412
+ },
+ {
+  "word": "enam",
+  "start": 54.995,
+  "end": 55.095,
+  "score": 0.233
+ },
+ {
+  "word": "puluh",
+  "start": 55.176,
+  "end": 55.376,
+  "score": 0.166
+ },
+ {
+  "word": "tujuh.",
+  "start": 55.436,
+  "end": 55.596,
+  "score": 0.476
+ }
+]
