@@ -81,7 +81,7 @@ function makeChibi({shirt, pants, cap = null, hijab = null, apron = false, scale
   for (const k of ["normal", "laugh", "shock", "proud", "tired"]) faces[k] = faceTexture(k);
   const face = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.74),
     new THREE.MeshBasicMaterial({map: faces.normal, transparent: true}));
-  face.position.set(0, 1.7, 0.47); g.add(face);
+  face.position.set(0, 1.7, 0.535); g.add(face);
   if (cap !== null) {
     const dome = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), M(cap, 0.6));
     dome.position.y = 1.8; g.add(dome);
@@ -103,7 +103,7 @@ function makeChibi({shirt, pants, cap = null, hijab = null, apron = false, scale
   }
   const arms = [], legs = [];
   for (const sx of [-1, 1]) {
-    const pivot = new THREE.Group(); pivot.position.set(sx * 0.43, 1.18, 0);
+    const pivot = new THREE.Group(); pivot.position.set(sx * 0.5, 1.18, 0);
     const arm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.58, 0.24), M(shirt, 0.85));
     arm.position.y = -0.26; pivot.add(arm);
     const hand = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), M(0xffffff, 0.55));
@@ -113,7 +113,7 @@ function makeChibi({shirt, pants, cap = null, hijab = null, apron = false, scale
     const leg = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.5, 0.32), M(pants, 0.9));
     leg.position.y = -0.25; lp.add(leg);
     const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.14, 0.48), M(0x2a2a34, 0.6));
-    shoe.position.set(0, -0.5, 0.06); lp.add(shoe);
+    shoe.position.set(0, -0.44, 0.06); lp.add(shoe);
     g.add(lp); legs.push(lp);
   }
   return {group: g, face, faces, arms, legs, head};
@@ -177,7 +177,7 @@ function buildWorld() {
   const ground = add(scene, new THREE.CylinderGeometry(30, 30, 0.3, 36), M(0xcbb59a, 1), 0, -0.15, -6);
   for (let i = 0; i < 90; i++) {
     const st = add(scene, new THREE.CylinderGeometry(0.5 + rnd() * 0.5, 0.55 + rnd() * 0.5, 0.07, 7),
-      M([0xbfae96, 0xd6c4a8, 0xc4b096][i % 3], 1), (rnd() - 0.5) * 26, 0.03, 4 - rnd() * 22);
+      M([0xbfae96, 0xd6c4a8, 0xc4b096][i % 3], 1), (rnd() - 0.5) * 26, -0.015, 4 - rnd() * 22);
     st.rotation.y = rnd() * 3;
   }
   // pegunungan + awan + pohon
@@ -237,8 +237,8 @@ function buildWorld() {
   stall(-6.2, -10.5, 0.35, "#3aa855", "#ffffff", "fruit");
   stall(6.4, -11, -0.35, "#f28c1e", "#ffffff", "fruit");
   stall(0, -14.5, 0, "#9a4ad8", "#ffffff", "fruit");
-  const cornStall = stall(4.9, 1.8, -0.85, "#f2c13a", "#ffffff", "corn");
-  const tomatoStall = stall(-5.1, 1.6, 0.85, "#e83a3a", "#fff2d8", "fruit");
+  const cornStall = stall(6.1, 0.6, -0.85, "#f2c13a", "#ffffff", "corn");
+  const tomatoStall = stall(-6.3, 0.4, 0.85, "#e83a3a", "#fff2d8", "fruit");
   // gantungan pisang
   for (const [gx, gz] of [[-4.2, -3.4], [4.4, -3.7], [-6.8, 0.4]]) {
     for (let i = 0; i < 5; i++) {
@@ -270,12 +270,12 @@ function buildWorld() {
   const scalePan = add(scaleGrp, new THREE.CylinderGeometry(0.52, 0.38, 0.12, 16), M(0xc8d2dc, 0.35), 0, 0.16, 0.12);
   add(scene, new THREE.BoxGeometry(1.15, 1.05, 1.15), M(0xa87a4c, 0.95), -3.0, 0.52, 1.15, 0.7);
   // keranjang + sandal
-  const basket = new THREE.Group(); basket.position.set(2.9, 0, 2.6); scene.add(basket);
+  const basket = new THREE.Group(); basket.position.set(3.55, 0, 1.75); scene.add(basket);
   add(basket, new THREE.CylinderGeometry(0.62, 0.46, 0.85, 14, 1, true), M(0xc89a5a, 0.95, {side: THREE.DoubleSide}), 0, 0.44, 0);
   add(basket, new THREE.TorusGeometry(0.62, 0.06, 6, 20), M(0xa87a42, 0.95), 0, 0.87, 0).rotation.x = Math.PI / 2;
   for (let i = 0; i < 6; i++)
-    add(basket, new THREE.SphereGeometry(0.17, 9, 8), M(fruitColors[i % 6], 0.65), (rnd() - 0.5) * 0.7, 0.92, (rnd() - 0.5) * 0.7);
-  const sandal = new THREE.Group(); sandal.scale.setScalar(1.7); scene.add(sandal);
+    add(basket, new THREE.SphereGeometry(0.17, 9, 8), M(fruitColors[i % 6], 0.65), (rnd() - 0.5) * 0.75, 0.8, (rnd() - 0.5) * 0.75);
+  const sandal = new THREE.Group(); sandal.scale.setScalar(1.15); scene.add(sandal);
   add(sandal, new THREE.BoxGeometry(0.3, 0.07, 0.72), M(0x2a9ad8, 0.7), 0, 0, 0);
   const strap = add(sandal, new THREE.TorusGeometry(0.17, 0.045, 6, 12, Math.PI), M(0x1e6aa8, 0.7), 0, 0.04, 0.08);
   // tomat gelinding + biji jagung
@@ -303,7 +303,7 @@ function buildWorld() {
   const bimo = makeChibi({shirt: 0x0e9a9a, pants: 0x2a3a5e, cap: 0xe83a3a});
   scene.add(bimo.group);
   const vendor = makeChibi({shirt: 0xc8a878, pants: 0x5a4632, cap: 0x6a4630, apron: true});
-  vendor.group.position.set(3.9, 0, -3.6); vendor.group.rotation.y = -0.5; scene.add(vendor.group);
+  vendor.group.position.set(4.35, 0, -2.1); vendor.group.rotation.y = -0.5; scene.add(vendor.group);
   const ibu = makeChibi({shirt: 0xd86a9a, pants: 0x7a4a8a, hijab: 0xf2a8c8});
   scene.add(ibu.group);
   const crowdDefs = [
@@ -366,11 +366,11 @@ export const AyamKaburPasar = () => {
     };
     // Bimo: hook lari -> lapak -> kejar -> ... -> pulang -> rumah
     const [bx, bz] = path(t, [
-      [0, -4.6, 3.2], [4.6, 2.8, 2.6], [5.6, 0.6, 0.4], [11, 0.9, -0.6],
-      [16.5, 1.3, -1.2], [19, 0.2, 0.6], [21.5, -2.6, 1.4], [24.5, -3.2, 2.2],
-      [27, -2.2, 1.6], [30.5, -1.6, 2.0], [32.5, 1.6, 3.1], [35.5, 1.9, 3.0],
-      [37.5, 3.2, 2.9], [41, 3.0, 3.1], [43, 1.2, 3.6], [46.5, -1.8, 3.8],
-      [48.5, -1.5, 3.2], [60, -1.5, 3.2],
+      [0, -4.8, 4.1], [4.6, 1.8, 4.2], [5.6, 0.7, 1.1], [11, 0.95, -0.5],
+      [16.5, 1.25, -1.15], [19, 0.1, 1.5], [21.5, -1.7, 2.7], [24.5, -1.55, 2.9],
+      [27, -1.45, 2.75], [30.5, -1.3, 2.9], [32.5, 1.85, 3.35], [35.5, 2.05, 3.3],
+      [37.5, 2.75, 3.85], [41, 2.65, 3.9], [43, 1.2, 4.05], [46.5, -1.8, 4.05],
+      [48.5, -1.6, 3.7], [60, -1.6, 3.7],
     ]);
     const running = (t < 4.6) || (t > 18.5 && t < 36) || (t > 41 && t < 46.5);
     const runPh = t * (running ? 11 : 3.2);
@@ -391,16 +391,17 @@ export const AyamKaburPasar = () => {
       : t < 53 ? "shock" : "laugh");
     // Ayam
     const [cx, cz, cy] = path(t, [
-      [0, -2.2, 3.4, 0], [4.6, 4.6, 2.2, 0], [5.6, 2.6, -2.2, 0.18], [16.8, 2.6, -2.2, 0.18],
-      [18.2, 2.6, -1.2, 1.5], [19.6, 0.4, 0.9, 0], [21.8, -3.4, 1.2, 0.4], [24.5, -4.4, 2.6, 0],
-      [26.5, -3.0, 1.3, 1.32], [30.5, -3.0, 1.3, 1.32], [32.2, 2.9, 2.6, 0.75],
-      [35.8, 3.6, 2.2, 0], [37.5, 4.1, 2.7, 0], [41, 4.1, 2.7, 0],
-      [43.5, 2.2, 3.9, 0], [46.8, -0.4, 4.1, 0], [48.5, 0.2, 3.5, 0], [60, 0.2, 3.5, 0],
+      [0, -2.4, 4.35, 0], [4.6, 4.3, 4.15, 0], [5.6, 2.6, -2.2, 0.18], [16.8, 2.6, -2.2, 0.18],
+      [18.2, 2.45, -0.7, 1.55], [19.6, 0.5, 1.9, 0], [21.8, -2.9, 2.75, 0.35], [24.5, -4.35, 3.35, 0],
+      [25.7, -3.75, 2.35, 0.75], [26.5, -2.92, 1.24, 1.3], [30.5, -2.92, 1.24, 1.3],
+      [31.4, 0.4, 3.35, 1.15], [32.2, 3.55, 1.75, 0.68],
+      [35.8, 4.55, 3.15, 0], [37.5, 4.35, 3.8, 0], [41, 4.35, 3.8, 0],
+      [43.5, 2.5, 4.45, 0], [46.8, -0.2, 4.5, 0], [48.5, 0.15, 4.0, 0], [60, 0.15, 4.0, 0],
     ]);
     const chickenRun = (t < 4.6) || (t > 18.2 && t < 26.5) || (t > 30.5 && t < 37.5) || (t > 41.5 && t < 47);
     e.chicken.group.position.set(cx, cy + (chickenRun ? Math.abs(Math.sin(t * 13)) * 0.12 : 0), cz);
     e.chicken.group.rotation.y = t < 5 ? -1.35 : t < 17 ? 2.6 : t < 25 ? 1.9
-      : t < 31 ? 2.4 : t < 37 ? -2.2 : t < 42 ? 0.7 : t < 47 ? 1.75 : -0.5;
+      : t < 31 ? 0.25 : t < 37 ? -2.2 : t < 42 ? 0.7 : t < 47 ? 1.75 : -0.5;
     const flap = chickenRun || (t > 17.6 && t < 19.6) ? Math.sin(t * 26) * 0.85 : Math.sin(t * 3) * 0.1;
     e.chicken.wings[0].rotation.x = flap; e.chicken.wings[1].rotation.x = -flap;
     e.chicken.legs[0].rotation.x = chickenRun ? Math.sin(t * 15) * 0.9 : 0;
@@ -415,19 +416,20 @@ export const AyamKaburPasar = () => {
     setFace(e.vendor, t > 18 && t < 25 ? "shock" : t > 25 ? "laugh" : "normal");
     // ibu muncul di akhir
     const ibuIn = smooth(t, 47, 48.2);
-    e.ibu.group.position.set(1.7, (1 - ibuIn) * -3 + Math.abs(Math.sin(t * 3.4)) * 0.03, 3.1);
+    e.ibu.group.visible = t > 46.6;
+    e.ibu.group.position.set(5.2 - ibuIn * 3.45, Math.abs(Math.sin(t * 3.4)) * 0.03, 3.75);
     e.ibu.group.rotation.y = -0.35;
     e.ibu.arms[0].rotation.x = t > 48.5 && t < 53 ? -1.65 : -0.35;
     e.ibu.arms[1].rotation.x = t > 53 ? -2.1 + Math.sin(t * 8) * 0.3 : -0.35;
     setFace(e.ibu, t < 53 ? "proud" : "laugh");
     // keramaian jalan-jalan + kaget saat tomat
-    const crowdHome = [[-3.6, -1.8], [4.6, -1.4], [-1.8, -4.6], [2.2, -5.6],
-      [-5.6, 0.8], [6.2, 0.6], [-0.6, -7.2], [3.8, -8.2]];
+    const crowdHome = [[-3.9, -1.6], [-4.4, -6.4], [-1.9, -5.9], [1.9, -6.6],
+      [-7.6, 2.9], [7.7, 3.1], [-0.7, -8.6], [4.1, -8.9]];
     e.crowd.forEach((c, i) => {
       const [hx, hz] = crowdHome[i];
-      const wander = Math.sin(t * 0.32 + i * 1.9) * 1.15;
+      const wander = Math.sin(t * 0.32 + i * 1.9) * 0.55;
       const startle = pulse(t, 21.8, 22.4, 24.2) * (i === 4 || i === 0 ? 1 : 0.35);
-      c.group.position.set(hx + wander, Math.abs(Math.sin(t * 5.2 + i * 2)) * 0.055 + startle * 0.34, hz + Math.cos(t * 0.27 + i) * 0.7);
+      c.group.position.set(hx + wander, Math.abs(Math.sin(t * 5.2 + i * 2)) * 0.055 + startle * 0.34, hz + Math.cos(t * 0.27 + i) * 0.4);
       c.group.rotation.y = Math.cos(t * 0.32 + i * 1.9) > 0 ? 1.25 : -1.25;
       c.arms[0].rotation.x = startle > 0.25 ? -2.6 : Math.sin(t * 5.2 + i * 2) * 0.55;
       c.arms[1].rotation.x = startle > 0.25 ? -2.6 : -Math.sin(t * 5.2 + i * 2) * 0.55;
@@ -440,8 +442,8 @@ export const AyamKaburPasar = () => {
       const p = clamp01((t - 21.8 - i * 0.16) / 3.2);
       tom.visible = t > 21.8 && t < 31;
       const ang = i * 0.85;
-      tom.position.set(-3.6 + Math.cos(ang) * p * (2.6 + (i % 3)), 0.19 + Math.abs(Math.sin(p * 9 + i)) * 0.24 * (1 - p),
-        1.3 + Math.sin(ang) * p * 2.1 + p * 1.4);
+      tom.position.set(-4.5 + Math.cos(ang) * p * (2.2 + (i % 3) * 0.7), 0.19 + Math.abs(Math.sin(p * 9 + i)) * 0.24 * (1 - p),
+        3.15 + Math.sin(ang) * p * 1.15 + p * 0.9);
       tom.rotation.x = p * 11 + i; tom.rotation.z = p * 7;
     });
     // jarum timbangan
@@ -449,7 +451,7 @@ export const AyamKaburPasar = () => {
     // sandal terangkat 33.5-35.8
     const sandalUp = smooth(t, 33.2, 33.9) * (1 - smooth(t, 35.6, 36.3));
     e.sandal.visible = t > 31.5 && t < 38;
-    e.sandal.position.set(2.55 - sandalUp * 0.1, 0.95 + sandalUp * 0.95, 3.15 + sandalUp * 0.85);
+    e.sandal.position.set(2.75 + sandalUp * 0.25, 0.95 + sandalUp * 0.55, 2.45 + sandalUp * 1.15);
     e.sandal.rotation.set(sandalUp * 0.7, t * sandalUp * 2.2, sandalUp * 0.5);
     e.basket.rotation.z = pulse(t, 32.2, 32.7, 33.6) * 0.22 * Math.sin(frame * 1.7);
     // biji jagung ditabur 42-47
@@ -457,7 +459,7 @@ export const AyamKaburPasar = () => {
       const at = 42.3 + i * 0.2;
       const p = clamp01((t - at) / 0.55);
       bit.visible = t > at && t < 52;
-      const [sx, sz] = path(Math.min(at, 46.8), [[41, 3.0, 3.1], [43, 1.2, 3.6], [46.5, -1.8, 3.8]]);
+      const [sx, sz] = path(Math.min(at, 46.8), [[41, 2.65, 3.9], [43, 1.2, 4.05], [46.5, -1.8, 4.05]]);
       bit.position.set(sx + Math.sin(i * 2.7) * 0.5 * p, 1.15 - p * p * 1.08, sz + 0.45 + Math.cos(i * 1.9) * 0.35 * p);
     });
     // bulu + awan
@@ -473,23 +475,23 @@ export const AyamKaburPasar = () => {
 
     // kamera
     const shots = [
-      [0, 0.4, 2.1, 10.5, 0.2, 1.1, 2.6],
-      [4.8, 3.6, 2.3, 7.6, 1.6, 1.25, -1.4],
-      [8, -1.9, 1.9, 6.2, 1.3, 1.3, -1.2],
-      [12.5, 0.2, 1.8, 5.6, 1.7, 1.15, -1.6],
-      [16, 4.7, 2.0, 6.0, 2.2, 1.1, -1.8],
-      [19, -1.2, 2.2, 8.2, -1.4, 1.0, 1.4],
-      [22.5, -5.9, 2.4, 7.8, -3.2, 0.95, 1.5],
-      [26, -1.1, 2.5, 6.4, -3.1, 1.45, 0.3],
-      [29.5, 0.4, 2.6, 8.2, -2.2, 1.3, 0.9],
-      [32.5, 5.6, 2.1, 7.4, 2.3, 1.05, 2.7],
-      [36, 0.6, 2.0, 7.8, 3.4, 0.9, 2.8],
-      [39, 6.3, 1.9, 6.6, 3.9, 0.8, 2.8],
-      [42.5, 0.2, 2.4, 10.2, 0.6, 1.0, 3.6],
-      [46, -4.6, 2.2, 8.6, -1.0, 1.1, 3.7],
-      [48.5, 0.1, 2.0, 7.6, 0.1, 1.25, 3.2],
-      [52.5, -2.8, 1.9, 6.8, 0, 1.3, 3.2],
-      [55.5, 0, 2.5, 10.8, 0, 1.25, 3.0],
+      [0, 0.2, 2.5, 12.5, 0.0, 1.1, 3.4],
+      [4.8, 3.4, 2.6, 9.6, 1.4, 1.25, -0.6],
+      [8, -2.2, 2.3, 8.4, 1.2, 1.3, -0.8],
+      [12.5, -0.2, 2.2, 7.8, 1.5, 1.15, -1.4],
+      [16, 5.0, 2.4, 8.0, 2.3, 1.1, -1.8],
+      [19, -1.6, 2.7, 10.4, -1.0, 1.0, 2.0],
+      [22.5, -5.2, 2.8, 10.2, -2.8, 0.95, 2.4],
+      [26, -0.6, 2.9, 8.6, -2.7, 1.5, 1.2],
+      [29.5, 0.6, 3.0, 10.2, -2.0, 1.3, 1.6],
+      [32.5, 5.9, 2.5, 9.4, 2.9, 1.05, 2.3],
+      [36, 0.4, 2.5, 9.8, 3.6, 0.9, 3.2],
+      [39, 6.6, 2.4, 9.0, 3.9, 0.8, 3.6],
+      [42.5, 0.2, 2.8, 12.2, 0.4, 1.0, 4.0],
+      [46, -4.8, 2.6, 10.6, -0.9, 1.1, 4.0],
+      [48.5, 0.1, 2.5, 9.8, 0.1, 1.25, 3.8],
+      [52.5, -3.0, 2.4, 8.8, 0.1, 1.3, 3.8],
+      [55.5, 0, 2.9, 12.6, 0, 1.25, 3.7],
     ];
     let cur = shots[0], nxt = null;
     for (let i = 0; i < shots.length; i++) if (t >= shots[i][0]) { cur = shots[i]; nxt = shots[i + 1] || null; }
