@@ -1,0 +1,3 @@
+badan = box(0.42,0.3,0.2, at=(0,0,0.1)) | bevel(all,0.015) | mat("kayu", color=(0.45,0.30,0.17), roughness=0.6)
+pita = box(0.44,0.08,0.21, at=(0,0,0.1)) | mat("pita", color=(0.55,0.22,0.24), roughness=0.8)
+kunci = box(0.06,0.02,0.08, at=(0,0.16,0.14)) | mat("kuningan", color=(0.72,0.55,0.25), metallic=0.85, roughness=0.3)

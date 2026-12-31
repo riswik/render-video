@@ -1,0 +1,74 @@
+name: Render video (Remotion)
+
+# Render proyek video Remotion di GitHub Actions runner (4 vCPU, 16 GB RAM).
+# Jalankan manual dari tab Actions -> "Render video (Remotion)" -> Run workflow.
+# Hasil MP4 diunduh dari artifact run tersebut.
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder proyek Remotion di repo ini"
+        required: true
+        default: "pesan-dari-ibu"
+      composition:
+        description: "ID komposisi Remotion"
+        required: true
+        default: "PesanDariIbu"
+      output:
+        description: "Nama file MP4 hasil"
+        required: true
+        default: "pesan-dari-ibu.mp4"
+      concurrency:
+        description: "Concurrency render (runner 4 vCPU / 16 GB)"
+        required: true
+        default: "6"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependensi sistem Chrome headless
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2t64 libcups2
+
+      - name: Install dependensi proyek
+        working-directory: ${{ inputs.project }}
+        run: npm ci || npm install
+
+      - name: Render
+        working-directory: ${{ inputs.project }}
+        run: |
+          mkdir -p out
+          time npx remotion render src/index.jsx "${{ inputs.composition }}" \
+            "out/${{ inputs.output }}" \
+            --license-key=free-license --is-production=false \
+            --concurrency="${{ inputs.concurrency }}"
+
+      - name: Info hasil
+        working-directory: ${{ inputs.project }}
+        run: |
+          ls -lh "out/${{ inputs.output }}"
+          ffprobe -v error -show_entries format=duration,size \
+            -of default=noprint_wrappers=1 "out/${{ inputs.output }}" || true
+
+      - name: Upload MP4 sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.output }}
+          path: ${{ inputs.project }}/out/${{ inputs.output }}
+          retention-days: 7
+          if-no-files-found: error

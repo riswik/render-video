@@ -1,0 +1,1 @@
+{"dependencies":{"@remotion/cli":"4.0.553","@remotion/media":"4.0.553","react":"19.3.1","react-dom":"19.3.1","remotion":"4.0.553","three":"0.180.0"},"name":"pesan-dari-ibu","private":true,"scripts":{"render":"remotion render src/index.jsx PesanDariIbu out/pesan-dari-ibu.mp4 --license-key=free-license --is-production=false --concurrency=4"},"version":"1.0.0"}

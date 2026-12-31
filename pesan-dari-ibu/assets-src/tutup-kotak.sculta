@@ -1,0 +1,2 @@
+tutup = box(0.44,0.32,0.05, at=(0,0.16,0.025)) | bevel(all,0.015) | mat("kayu", color=(0.5,0.34,0.2), roughness=0.58)
+pita = box(0.46,0.08,0.055, at=(0,0.16,0.025)) | mat("pita", color=(0.55,0.22,0.24), roughness=0.8)
