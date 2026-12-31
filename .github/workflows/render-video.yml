@@ -22,7 +22,7 @@ on:
       concurrency:
         description: "Concurrency render (runner 4 vCPU / 16 GB)"
         required: true
-        default: "6"
+        default: "4"
 
 jobs:
   render:
