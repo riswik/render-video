@@ -118,10 +118,10 @@ const Gang = ({t, banner = false}) => (
     {banner && (
       <g>
         <path d="M60 300 Q360 356 660 300 L660 392 Q360 448 60 392 Z" fill="#fff7e6" stroke={OUT} strokeWidth="7" />
-        <text x="360" y="362" textAnchor="middle" fontFamily={FONT} fontWeight="900" fontSize="44" fill="#b91c1c">
+        <text x="360" y="362" textAnchor="middle" fontFamily={FONT} fontWeight="900" fontSize="37" fill="#b91c1c">
           PAKET SAMBAL + PENAWAR
         </text>
-        <text x="360" y="412" textAnchor="middle" fontFamily={FONT} fontWeight="900" fontSize="40" fill="#14532d">
+        <text x="360" y="412" textAnchor="middle" fontFamily={FONT} fontWeight="900" fontSize="35" fill="#14532d">
           10.000 SAJA!
         </text>
       </g>
@@ -262,7 +262,7 @@ export const Video = () => {
         <path d="M-24 -8 q24 18 48 0" fill="none" stroke={OUT} strokeWidth="6" strokeLinecap="round" />
       </g>
       {[0, 1, 2].map((i) => (
-        <text key={i} x={300 + i * 70} y={468 + Math.sin(t * 4 + i * 2) * 12} textAnchor="middle"
+        <text key={i} x={270 + i * 90} y={438 + Math.sin(t * 4 + i * 2) * 12} textAnchor="middle"
               fontFamily={FONT} fontWeight="900" fontSize="52" fill="#ffd23f" stroke={OUT} strokeWidth="7" paintOrder="stroke">Rp</text>
       ))}
       <Sfx x={360} y={340} text="DEAL!" t={t} from={41.2} color="#57a773" size={62} />
@@ -318,7 +318,7 @@ export const Video = () => {
 
   const cap = CAPS.find(([a, b]) => t >= a && t < b);
   const capP = cap ? Math.min(1, (t - cap[0]) / 0.22) : 0;
-  const capScale = interpolate(capP, [0, 0.7, 1], [0.82, 1.05, 1], ease);
+  const capScale = interpolate(capP, [0, 0.7, 1], [0.82, 1.02, 1], ease);
 
   return (
     <AbsoluteFill style={{background: "#87ceeb"}}>
@@ -326,7 +326,7 @@ export const Video = () => {
       {cap && (
         <svg viewBox="0 0 720 1280" width="720" height="1280" style={{position: "absolute", inset: 0}}>
           <g transform={`translate(360 1160) scale(${capScale}) translate(-360 -1160)`}>
-            <Caption lines={[{t: cap[2], c: "#ffd23f"}, ...(cap[3] ? [{t: cap[3]}] : [])]} y={cap[3] ? 1136 : 1166} />
+            <Caption fs={41} lines={[{t: cap[2], c: "#ffd23f"}, ...(cap[3] ? [{t: cap[3]}] : [])]} y={cap[3] ? 1136 : 1166} />
           </g>
         </svg>
       )}

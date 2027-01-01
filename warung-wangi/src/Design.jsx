@@ -7,11 +7,11 @@ import {AbsoluteFill} from "remotion";
 const OUT = "#1d1a16";
 const FONT = "'Noto Sans','DejaVu Sans',sans-serif";
 
-export const Caption = ({lines, y = 1120}) => (
+export const Caption = ({lines, y = 1120, fs = 46}) => (
   <g fontFamily={FONT} fontWeight="900" textAnchor="middle"
      style={{paintOrder: "stroke"}} stroke={OUT} strokeWidth="10" strokeLinejoin="round">
     {lines.map((l, i) => (
-      <text key={i} x="360" y={y + i * 58} fontSize="46" fill={l.c || "#fff"}>{l.t}</text>
+      <text key={i} x="360" y={y + i * 58} fontSize={fs} fill={l.c || "#fff"}>{l.t}</text>
     ))}
   </g>
 );
