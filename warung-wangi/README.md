@@ -1,6 +1,6 @@
 # Warung Wangi — analisa referensi @upikirin + desain orisinal
 
-Status: tahap desain, video BELUM diproduksi, menunggu Sij memilih desain 1/2/3.
+Status: SELESAI diproduksi atas permintaan Sij "buat sama persis sama dia ubah cerita nya", narasi TTS bawaan Muse (bukan Deepgram). out/sambal-bu-lastri.mp4 60,0 dtk 720x1280 30fps 22,3 MB. Render GitHub Actions run 53086877065, langkah Render 51 dtk. QA pixelmatch 60 still: satu flag LOMPAT t=58 end card disengaja.
 
 ## Referensi
 File unggahan Sij (tanpa watermark), disalin ke
@@ -75,3 +75,13 @@ tidak menutup papan, dinding desain 2 dipanjangkan ke bawah.
 karakter SVG berparameter ekspresi, latar 2.5D parallax,
 caption frasa, narasi Deepgram, SFX komik, QA pixelmatch,
 render GitHub Actions.
+
+## Perbaikan hybrid (2027-01-01, Sij: "Gak mirip")
+Beda ditemukan vs referensi: karakter kita kecil full-body flat, referensi kepala oval raksasa close-up;
+latar kita flat tanpa tekstur/depth, referensi warung 3D-ish bertekstur kayu/genteng/toples/lampu,
+pencahayaan hangat + vignette, tanah basah; caption referensi besar di bawah kata kunci kuning.
+Perbaikan: src/Hybrid.jsx — latar Three.js (tekstur prosedural kayu/dinding/genteng/awning/tanah basah,
+rak toples, lampu emissive bloom, papan harga, palem, rumah latar, fog, ACES+vignette) + karakter SVG
+flat besar wajah oval putih outline tebal bergradasi, caption frasa kuning-putih.
+Still: frames/hybrid-1/2/3.png, perbandingan frames/perbandingan-ref-lama-baru.png.
+Video penuh BELUM dirender ulang, menunggu persetujuan desain Sij. Cerita tetap Sambal Bu Lastri, suara TTS Muse.
