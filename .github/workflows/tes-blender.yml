@@ -1,0 +1,45 @@
+name: Tes Blender Cycles (still)
+
+# Tes kandidat C: 1 still kapal prosedural, Cycles CPU 32 samples, 720x1280.
+# Workflow terpisah; tidak menyentuh render-video.yml utama.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Blender 4.2
+        uses: bradyajohnston/setup-blender@v5
+        with:
+          version: "4.2"
+
+      - name: Info runner dan Blender
+        run: |
+          blender --version
+          nproc
+          free -h
+
+      - name: Render still Cycles
+        run: |
+          mkdir -p out
+          /usr/bin/time -v blender -b --factory-startup -noaudio \
+            --python blender-test/kapal.py -- out/kapal-blender.png \
+            2>&1 | tee render.log
+          grep -E "RENDER_SECONDS|BLENDER_VERSION|Maximum resident" render.log
+          ls -lh out/kapal-blender.png
+
+      - name: Upload still sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kapal-blender-still
+          path: |
+            out/kapal-blender.png
+            render.log
+          retention-days: 7
+          if-no-files-found: error
