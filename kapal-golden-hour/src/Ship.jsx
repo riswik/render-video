@@ -80,12 +80,12 @@ const sailTex = () => canvasTex(512, 512, (g, w, h) => {
 const foamTex = () => canvasTex(256, 256, (g, w, h) => {
   seed = 53;
   g.clearRect(0, 0, w, h);
-  for (let i = 0; i < 900; i++) {
+  for (let i = 0; i < 1100; i++) {
     const x = rnd() * w, y = rnd() * h;
     const d = Math.abs(x - w / 2) / (w / 2);
-    const a = Math.max(0, (1 - d) * (0.25 + rnd() * 0.75)) * (1 - y / h * 0.55);
+    const a = Math.max(0, (1 - d * 0.82) * (0.4 + rnd() * 0.6)) * (1 - y / h * 0.4);
     g.fillStyle = `rgba(255,252,244,${a})`;
-    g.beginPath(); g.arc(x, y, 1 + rnd() * 5.5, 0, 7); g.fill();
+    g.beginPath(); g.arc(x, y, 1.5 + rnd() * 8, 0, 7); g.fill();
   }
 });
 const cloudTex = () => canvasTex(256, 128, (g, w, h) => {
@@ -136,6 +136,9 @@ const aoTex = () => canvasTex(128, 256, (g, w, h) => {
 });
 // fresnel rim + subsurface scattering pendekatan (translucency layar tembus cahaya)
 function addRimSSS(mat, rimColor, rimStrength, sssColor = null, sssStrength = 0) {
+  // checklist anti-bug: onBeforeCompile wajib customProgramCacheKey unik,
+  // kalau tidak Three.js bisa memakai program cache tanpa injeksi shader
+  mat.customProgramCacheKey = () => `rimsss-${rimColor}-${rimStrength}-${sssStrength}`;
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uRimColor = {value: new THREE.Color(rimColor)};
     shader.uniforms.uRimStrength = {value: rimStrength};
@@ -525,17 +528,23 @@ function buildScene(variant) {
         void main(){
           vec4 wp = modelMatrix * vec4(position, 1.0);
           vec2 p = wp.xz;
-          float h = wave(p, vec2(0.8,0.6), 0.32, 1.1) * 0.14
-                  + wave(p, vec2(-0.5,0.9), 0.55, 1.5) * 0.09
-                  + wave(p, vec2(0.2,-1.0), 1.15, 2.2) * 0.045
-                  + wave(p, vec2(1.0,0.15), 2.3, 3.0) * 0.02;
+          // amplitudo total diturunkan (0.29 -> 0.17): gelombang lama menembus
+          // lambung / membuat kapal tampak melayang bergantian
+          float h = wave(p, vec2(0.8,0.6), 0.32, 1.1) * 0.085
+                  + wave(p, vec2(-0.5,0.9), 0.55, 1.5) * 0.05
+                  + wave(p, vec2(0.2,-1.0), 1.15, 2.2) * 0.025
+                  + wave(p, vec2(1.0,0.15), 2.3, 3.0) * 0.01;
           float e = 0.55;
-          float hx = wave(p+vec2(e,0.0), vec2(0.8,0.6),0.32,1.1)*0.14
-                   + wave(p+vec2(e,0.0), vec2(-0.5,0.9),0.55,1.5)*0.09
-                   + wave(p+vec2(e,0.0), vec2(0.2,-1.0),1.15,2.2)*0.045;
-          float hz = wave(p+vec2(0.0,e), vec2(0.8,0.6),0.32,1.1)*0.14
-                   + wave(p+vec2(0.0,e), vec2(-0.5,0.9),0.55,1.5)*0.09
-                   + wave(p+vec2(0.0,e), vec2(0.2,-1.0),1.15,2.2)*0.045;
+          // gradien harus memakai SEMUA gelombang yang sama dengan h
+          // (sebelumnya gelombang ke-4 hilang -> normal tidak cocok permukaan)
+          float hx = wave(p+vec2(e,0.0), vec2(0.8,0.6),0.32,1.1)*0.085
+                   + wave(p+vec2(e,0.0), vec2(-0.5,0.9),0.55,1.5)*0.05
+                   + wave(p+vec2(e,0.0), vec2(0.2,-1.0),1.15,2.2)*0.025
+                   + wave(p+vec2(e,0.0), vec2(1.0,0.15),2.3,3.0)*0.01;
+          float hz = wave(p+vec2(0.0,e), vec2(0.8,0.6),0.32,1.1)*0.085
+                   + wave(p+vec2(0.0,e), vec2(-0.5,0.9),0.55,1.5)*0.05
+                   + wave(p+vec2(0.0,e), vec2(0.2,-1.0),1.15,2.2)*0.025
+                   + wave(p+vec2(0.0,e), vec2(1.0,0.15),2.3,3.0)*0.01;
           wp.y += h;
           vNormal = normalize(vec3(-(hx-h)/e, 1.0, -(hz-h)/e));
           vWorld = wp.xyz;
@@ -554,21 +563,25 @@ function buildScene(variant) {
         void main(){
           vec3 viewDir = normalize(uCam - vWorld);
           vec2 p = vWorld.xz;
-          float n1 = noise(p * 1.6 + uTime * 0.35);
-          float n2 = noise(p * 4.2 - uTime * 0.55);
-          vec3 N = normalize(vNormal + vec3(n1 - 0.5, 0.0, n2 - 0.5) * 0.55);
+          // frekuensi noise diturunkan + perturbasi normal dilembutkan:
+          // versi lama shimmer/flicker seperti papan catur berkilau
+          float n1 = noise(p * 0.9 + uTime * 0.18);
+          float n2 = noise(p * 2.2 - uTime * 0.28);
+          vec3 N = normalize(vNormal + vec3(n1 - 0.5, 0.0, n2 - 0.5) * 0.3);
           float fres = pow(1.0 - max(dot(viewDir, N), 0.0), 3.0);
           vec3 col = mix(uDeep, uShallow, fres * 0.85 + n1 * 0.18);
           vec3 hv = normalize(viewDir + normalize(uSunDir));
-          float spec = pow(max(dot(N, hv), 0.0), 240.0);
-          float glit = smoothstep(0.72, 0.98, noise(p * 7.0 + uTime * 1.4));
-          col += uGlint * (spec * 2.4 + spec * glit * 3.2);
-          float crest = smoothstep(0.86, 0.97, noise(p * 0.9 + vec2(uTime*0.22, 0.0)) * 0.6 + n2 * 0.55);
-          col = mix(col, vec3(0.97,0.98,0.96), crest * 0.09);
+          float spec = pow(max(dot(N, hv), 0.0), 90.0);
+          float glit = smoothstep(0.72, 0.98, noise(p * 3.2 + uTime * 0.6));
+          col += uGlint * (spec * 1.5 + spec * glit * 1.6);
+          float crest = smoothstep(0.8, 0.96, noise(p * 0.7 + vec2(uTime*0.14, 0.0)) * 0.6 + n2 * 0.55);
+          col = mix(col, vec3(0.97,0.98,0.96), crest * 0.2);
           float dist = length(uCam - vWorld);
           float f = 1.0 - exp(-uFogD * uFogD * dist * dist);
           col = mix(col, uFogColor, clamp(f, 0.0, 1.0));
-          gl_FragColor = vec4(col, 0.82 + 0.16 * clamp(f, 0.0, 1.0));
+          // alpha dinaikkan: refleksi cermin di bawah tidak lagi menembus
+          // sebagai balok tajam
+          gl_FragColor = vec4(col, 0.9 + 0.08 * clamp(f, 0.0, 1.0));
         }`,
     }),
   );
@@ -576,21 +589,60 @@ function buildScene(variant) {
   ocean.renderOrder = 2;
   scene.add(ocean);
 
-  // planar reflection: cermin laut di bawah permukaan shader
+  // planar reflection: cermin laut di bawah permukaan shader.
+  // Shader custom: distorsi gelombang + redaman jarak, supaya pantulan
+  // kabin/jendela tidak tampil sebagai balok cermin tajam (bug utama lama).
+  const mirrorShader = {
+    name: "KapalMirror",
+    uniforms: {
+      color: {value: null}, tDiffuse: {value: null}, textureMatrix: {value: null},
+      uTime: {value: 0},
+    },
+    vertexShader: `
+      uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vWorld;
+      void main(){
+        vUv = textureMatrix * vec4(position, 1.0);
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorld = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }`,
+    fragmentShader: `
+      uniform vec3 color; uniform sampler2D tDiffuse; uniform float uTime;
+      varying vec4 vUv; varying vec3 vWorld;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+      float noise(vec2 p){
+        vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
+                   mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y);
+      }
+      void main(){
+        vec2 p = vWorld.xz;
+        float d1 = noise(p * 0.55 + uTime * 0.22) - 0.5;
+        float d2 = noise(p * 1.35 - uTime * 0.3) - 0.5;
+        vec4 uv = vUv;
+        uv.xy += vec2(d1, d2 * 1.6) * 0.055 * uv.w;
+        vec3 refl = texture2DProj(tDiffuse, uv).rgb;
+        float dist = length(vWorld.xz);
+        float fade = exp(-dist * 0.028);
+        vec3 col = mix(color * 0.55, refl * color * 1.15, 0.62 * fade + 0.1);
+        gl_FragColor = vec4(col, 1.0);
+      }`,
+  };
   const mirror = new Reflector(new THREE.PlaneGeometry(240, 240), {
-    clipBias: 0.003, textureWidth: 512, textureHeight: 512, color: 0x7d838c,
+    clipBias: 0.003, textureWidth: 256, textureHeight: 256, color: 0x565e6e,
+    shader: mirrorShader,
   });
   mirror.rotation.x = -Math.PI / 2;
-  mirror.position.y = -0.34;
+  mirror.position.y = -0.16;
   scene.add(mirror);
 
   // shadow catcher di atas air (ocean shader tidak menerima bayangan)
   const shadowCatcher = new THREE.Mesh(
-    new THREE.PlaneGeometry(60, 60),
-    new THREE.ShadowMaterial({opacity: 0.34}),
+    new THREE.PlaneGeometry(34, 34),
+    new THREE.ShadowMaterial({opacity: 0.2}),
   );
   shadowCatcher.rotation.x = -Math.PI / 2;
-  shadowCatcher.position.y = 0.03;
+  shadowCatcher.position.y = 0.02;
   shadowCatcher.receiveShadow = true;
   shadowCatcher.renderOrder = 3;
   scene.add(shadowCatcher);
@@ -598,32 +650,32 @@ function buildScene(variant) {
   // foam wake + hull foam ring
   const ft = foamTex();
   const wake = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.4, 15),
-    new THREE.MeshBasicMaterial({map: ft, transparent: true, opacity: 0.55, depthWrite: false}),
+    new THREE.PlaneGeometry(2.5, 12),
+    new THREE.MeshBasicMaterial({map: ft, transparent: true, opacity: 0.5, depthWrite: false}),
   );
   wake.rotation.x = -Math.PI / 2;
   wake.rotation.z = Math.PI;
-  wake.position.set(0, 0.07, 3.4 + 7.2);
+  wake.position.set(0, 0.09, 3.4 + 7.2); wake.renderOrder = 5;
   scene.add(wake);
   const bowFoam = new THREE.Mesh(
     new THREE.PlaneGeometry(2.6, 3.4),
     new THREE.MeshBasicMaterial({map: ft, transparent: true, opacity: 0.45, depthWrite: false}),
   );
   bowFoam.rotation.x = -Math.PI / 2;
-  bowFoam.position.set(0, 0.07, -3.9);
+  bowFoam.position.set(0, 0.09, -3.9); bowFoam.renderOrder = 5;
   scene.add(bowFoam);
   const hullFoam = new THREE.Mesh(
     new THREE.RingGeometry(1.15, 2.05, 40),
-    new THREE.MeshBasicMaterial({map: ft, transparent: true, opacity: 0.32, depthWrite: false}),
+    new THREE.MeshBasicMaterial({map: ft, transparent: true, opacity: 0.3, depthWrite: false}),
   );
   hullFoam.rotation.x = -Math.PI / 2;
   hullFoam.scale.set(1, 2.15, 1);
-  hullFoam.position.y = 0.06;
+  hullFoam.position.y = 0.08; hullFoam.renderOrder = 5;
   scene.add(hullFoam);
 
   const ship = buildShip(V);
   ship.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  ship.position.y = -0.38; ship.rotation.y = variant === 2 ? -0.95 : variant === 1 ? 0.12 : -0.08;
+  ship.position.y = -0.52; ship.rotation.y = variant === 2 ? -0.95 : variant === 1 ? 0.12 : -0.08;
   scene.add(ship);
 
   // birds
@@ -640,7 +692,7 @@ function buildScene(variant) {
   }
 
   scene.add(birds);
-  return {scene, camera, ship, oceanUniforms, V, birds, wake, bowFoam, cabinGlow, foamTex: ft};
+  return {scene, camera, ship, oceanUniforms, V, birds, wake, bowFoam, cabinGlow, foamTex: ft, mirror};
 }
 
 export const KapalDesain = ({variant = 1, animate = false}) => {
@@ -651,7 +703,8 @@ export const KapalDesain = ({variant = 1, animate = false}) => {
 
   const applyFrame = (s, t) => {
     s.oceanUniforms.uTime.value = t;
-    s.ship.position.y = -0.38 + Math.sin(t * 0.9) * 0.07 + Math.sin(t * 1.7 + 1) * 0.025;
+    if (s.mirror) s.mirror.material.uniforms.uTime.value = t;
+    s.ship.position.y = -0.52 + Math.sin(t * 0.9) * 0.04 + Math.sin(t * 1.7 + 1) * 0.015;
     s.ship.rotation.z = Math.sin(t * 0.7) * 0.02;
     s.ship.rotation.x = Math.sin(t * 0.55 + 1) * 0.013;
     if (animate) {
@@ -675,8 +728,8 @@ export const KapalDesain = ({variant = 1, animate = false}) => {
       s.birds.position.y = Math.sin(t * 0.9) * 0.5;
       s.cabinGlow.intensity = s.V.winGlow * 5 * (1 + Math.sin(t * 7.3) * 0.08 + Math.sin(t * 13.7) * 0.05);
       s.foamTex.offset.y = -(t * 0.12) % 1;
-      s.wake.material.opacity = 0.36 + Math.sin(t * 1.4) * 0.1;
-      s.bowFoam.material.opacity = 0.4 + Math.sin(t * 1.9 + 2) * 0.12;
+      s.wake.material.opacity = 0.38 + Math.sin(t * 1.4) * 0.08;
+      s.bowFoam.material.opacity = 0.36 + Math.sin(t * 1.9 + 2) * 0.08;
     }
   };
 
