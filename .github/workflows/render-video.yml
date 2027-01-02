@@ -56,7 +56,7 @@ jobs:
           time npx remotion render src/index.jsx "${{ inputs.composition }}" \
             "out/${{ inputs.output }}" \
             --license-key=free-license --is-production=false \
-            --concurrency="${{ inputs.concurrency }}"
+            --concurrency="${{ inputs.concurrency }}" --timeout=180000
 
       - name: Info hasil
         working-directory: ${{ inputs.project }}
