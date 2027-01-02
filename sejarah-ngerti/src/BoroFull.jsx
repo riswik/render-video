@@ -378,19 +378,74 @@ function buildScene(frame) {
   const bellPts = [[.001, 0], [.34, 0], [.37, .1], [.335, .3], [.27, .52], [.185, .72], [.09, .87], [.001, .94]]
     .map(([x, y]) => new THREE.Vector2(x, y));
   const bellGeo = new THREE.LatheGeometry(bellPts, 26);
-  const bellM = mat(stoneTex(2, 1, "#9b9484"));
+  const bellTex = stoneTex(2, 1, "#9b9484");
+  const bellM = mat(bellTex);
+  // Real perforations for the 72 small stupas: alphaMap in LatheGeometry UV
+  // space (u = around, v = profile point index / (points-1), NOT arc length).
+  // White = solid stone, black diamonds = alphaTest cut-outs. The stone map
+  // keeps its own repeat (2,1); the alphaMap texture repeats (1,1) so the
+  // diamond rows do not multiply.
+  const profY = bellPts.map((pt) => pt.y), profR = bellPts.map((pt) => pt.x);
+  const interp = (arr, y) => {
+    for (let i = 1; i < profY.length; i++) if (y <= profY[i]) {
+      const u = (y - profY[i - 1]) / Math.max(1e-6, profY[i] - profY[i - 1]);
+      return arr[i - 1] + (arr[i] - arr[i - 1]) * u;
+    }
+    return arr[arr.length - 1];
+  };
+  const vOfY = (y) => interp(profY.map((_, i) => i / (profY.length - 1)), y);
+  const holeRows = [ // [centerY, count, width, height, uOffset]
+    [.27, 6, .24, .22, .5], [.52, 5, .21, .20, .25], [.72, 4, .16, .16, 0]];
+  const alphaCanvas = document.createElement("canvas");
+  alphaCanvas.width = alphaCanvas.height = 1024;
+  {
+    const g = alphaCanvas.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, 1024, 1024);
+    g.fillStyle = "#000";
+    for (const [cy, cnt, w, h, off] of holeRows) {
+      const halfW = (w / (2 * Math.PI * interp(profR, cy))) * 1024 / 2;
+      const halfH = (vOfY(cy + h / 2) - vOfY(cy - h / 2)) * 1024 / 2;
+      const py = (1 - vOfY(cy)) * 1024; // CanvasTexture flipY: v=1 is canvas top
+      for (let k = 0; k < cnt; k++) {
+        const px = ((k + off) / cnt) * 1024;
+        for (const cx of [px - 1024, px, px + 1024]) { // wrap seam
+          g.beginPath();
+          g.moveTo(cx, py - halfH); g.lineTo(cx + halfW, py);
+          g.lineTo(cx, py + halfH); g.lineTo(cx - halfW, py);
+          g.closePath(); g.fill();
+        }
+      }
+    }
+  }
+  const bellAlpha = new THREE.CanvasTexture(alphaCanvas);
+  bellAlpha.wrapS = bellAlpha.wrapT = THREE.RepeatWrapping;
+  bellAlpha.repeat.set(1, 1);
+  bellAlpha.colorSpace = THREE.NoColorSpace;
+  bellAlpha.anisotropy = 8;
+  const smallBellM = new THREE.MeshStandardMaterial({
+    map: bellTex, bumpMap: bellTex, bumpScale: .6, roughness: .95,
+    alphaMap: bellAlpha, alphaTest: .45, side: THREE.DoubleSide});
   const totalStupa = 72;
-  const bells = new THREE.InstancedMesh(bellGeo, bellM, totalStupa);
+  const bells = new THREE.InstancedMesh(bellGeo, smallBellM, totalStupa);
+  bells.customDepthMaterial = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking, alphaMap: bellAlpha, alphaTest: .45});
   const bases = new THREE.InstancedMesh(new THREE.BoxGeometry(.72, .16, .72), trimM, totalStupa);
   const spires = new THREE.InstancedMesh(new THREE.ConeGeometry(.1, .52, 12), trimM, totalStupa);
   const rings = new THREE.InstancedMesh(new THREE.CylinderGeometry(.14, .17, .12, 14), trimM, totalStupa);
-  const holeShape = new THREE.Shape();
-  holeShape.moveTo(0, .085); holeShape.lineTo(.06, 0); holeShape.lineTo(0, -.085); holeShape.lineTo(-.06, 0); holeShape.closePath();
-  const holeGeo = new THREE.ShapeGeometry(holeShape);
-  const holesPer = 18;
-  const holes = new THREE.InstancedMesh(holeGeo,
-    new THREE.MeshStandardMaterial({color: 0x241d15, roughness: 1, side: THREE.DoubleSide}), totalStupa * holesPer);
-  const buddhas = new THREE.InstancedMesh(new THREE.ConeGeometry(.13, .34, 10), plain(0x4c443c), totalStupa);
+  // Seated Buddha figure per stupa, instanced part by part (unit sphere
+  // scaled per part): crossed-leg lap, torso, head, ushnisha, hands in lap.
+  // Lighter warm stone + slight emissive so it reads inside the dark bell.
+  const buddhaM = new THREE.MeshStandardMaterial({color: 0xc7b294, roughness: .85,
+    emissive: 0x8a5a20, emissiveIntensity: .22});
+  const buddhaGeo = new THREE.SphereGeometry(1, 20, 14);
+  const buddhaParts = [ // [rx, ry, rz, centerY above bell base, forward offset]
+    [.21, .09, .17, .09, 0],   // lap / crossed legs
+    [.135, .19, .11, .31, 0],     // torso
+    [.095, .105, .09, .54, 0],    // head (aligns with middle hole row)
+    [.05, .055, .05, .66, -.01],  // ushnisha
+    [.065, .04, .055, .19, .10],   // hands resting in lap
+  ].map(([rx, ry, rz, cy, fwd]) => ({rx, ry, rz, cy, fwd,
+    mesh: new THREE.InstancedMesh(buddhaGeo, buddhaM, totalStupa)}));
   const dummy = new THREE.Object3D(); let si = 0, hi = 0;
   circ.forEach((c, ci) => {
     const y0 = topY + ci * .78;
@@ -408,20 +463,23 @@ function buildScene(frame) {
       dummy.position.set(x, y + .16, z); dummy.updateMatrix(); bells.setMatrixAt(si, dummy.matrix);
       dummy.position.set(x, y + 1.16, z); dummy.updateMatrix(); rings.setMatrixAt(si, dummy.matrix);
       dummy.position.set(x, y + 1.45, z); dummy.updateMatrix(); spires.setMatrixAt(si, dummy.matrix);
-      dummy.position.set(x, y + .42, z); dummy.updateMatrix(); buddhas.setMatrixAt(si, dummy.matrix);
-      // diamond holes on bell surface, 3 rows
-      const rows = [[.3, .345, 8], [.52, .28, 6], [.7, .2, 4]];
-      for (const [hy, hr, cnt] of rows) for (let k = 0; k < cnt; k++) {
-        const ha = a + (k / cnt) * Math.PI * 2;
-        dummy.position.set(x + Math.cos(ha) * hr, y + .16 + hy, z + Math.sin(ha) * hr);
-        dummy.rotation.set(-.38, Math.atan2(Math.cos(ha), Math.sin(ha)), 0, "YXZ");
-        dummy.updateMatrix(); holes.setMatrixAt(hi++, dummy.matrix);
+      // Buddha faces radially outward; parts stay well inside the bell
+      // (lap half-width .21 vs bell base radius .37, head top ~.70 vs .94).
+      for (const part of buddhaParts) {
+        dummy.rotation.set(0, Math.PI / 2 - a, 0);
+        dummy.scale.set(part.rx, part.ry, part.rz);
+        dummy.position.set(x + Math.cos(a) * part.fwd, y + .16 + part.cy,
+          z + Math.sin(a) * part.fwd);
+        dummy.updateMatrix(); part.mesh.setMatrixAt(si, dummy.matrix);
       }
+      dummy.scale.setScalar(1);
       si++;
     }
   });
-  for (const im of [bells, bases, spires, rings, buddhas]) { im.castShadow = im.receiveShadow = true; temple.add(im); }
-  temple.add(holes);
+  for (const im of [bells, bases, spires, rings]) { im.castShadow = im.receiveShadow = true; temple.add(im); }
+  for (const part of buddhaParts) {
+    part.mesh.castShadow = false; part.mesh.receiveShadow = false; temple.add(part.mesh);
+  }
   // main stupa
   const mainY = topY + 3 * .78;
   const mainPts = [[.001, 0], [1.95, 0], [2.05, .3], [1.9, .85], [1.58, 1.5], [1.12, 2.05], [.6, 2.45], [.001, 2.68]]
@@ -443,6 +501,7 @@ function buildScene(frame) {
   spire.position.y = ry + .75; spire.castShadow = true; temple.add(spire);
 
   temple.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  for (const part of buddhaParts) part.mesh.castShadow = false;
   // people with real walking paths; every route stays on its own surface/lane
   const stairY = (z) => {
     const i = Math.max(0, Math.min(steps - 1, Math.floor((15.6 - z) / .42)));
@@ -553,7 +612,7 @@ const SHOTS=[
  [[.30,40,9,0,3.2,4],[.12,32,7.5,0,3.6,5]],
  [[.55,30,8.5,-3,2.6,7],[.38,21,6.8,-4.5,2.4,8.5]],
  [[.45,46,14,0,4.6,1.5],[.25,42,13,0,4.8,1.5]],
- [[.42,44,13.5,0,5.2,2],[.34,15.5,9.9,3.85,6.9,3.95]],
+ [[.42,44,13.5,0,5.2,2],[.34,10.5,8.7,3.85,6.85,3.95]],
  [[-.35,30,13,0,7.5,0],[-.55,21,11.5,0,8.6,0]],
  [[.35,44,14,0,5,1.5],[.58,57,17,0,4.4,1.5]],
 ];
@@ -647,7 +706,7 @@ const PILLS=[
  [{anchor:[-5.5,2.6,9.5],dx:-70,dy:-90,text:"SALING MENGUNCI",color:"#b45309",start:2.2}],
  [{anchor:[0,5.6,6.3],dx:130,dy:-60,text:"LENTUR, BUKAN KAKU",color:"#166534",start:5.2},
   {anchor:[-8.7,3.25,8.7],dx:-92,dy:-8,text:"BERTAHAN 1.000 TAHUN",color:"#7c3aed",start:7.2}],
- [{anchor:[3.92,7.0,3.92],dx:86,dy:-132,text:"ADA BUDDHA DI DALAMNYA",color:"#7c2d12",start:4.2},
+ [{anchor:[3.92,7.0,3.92],dx:30,dy:-205,text:"ADA BUDDHA DI DALAMNYA",color:"#7c2d12",start:4.2},
   {anchor:[-8.7,3.25,8.7],dx:-92,dy:-8,text:"6 TERAS PERSEGI",color:"#166534",start:1.2}],
  [{anchor:[0,10.4,0],dx:130,dy:-70,text:"Ø ±16 METER",color:"#b45309",start:1.4},
   {anchor:[-42,15,-104],dx:-60,dy:-50,text:"MERAPI",color:"#1d4ed8",start:3.4}],
